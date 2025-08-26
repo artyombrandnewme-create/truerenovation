@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>True Crime как культурный якорь доверия</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            padding: 60px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .slide h1 {
+            font-size: 3.5em;
+            font-weight: 300;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+            letter-spacing: 2px;
+            font-family: 'Georgia', serif;
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: #c0392b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+        }
+
+        .slide h3 {
+            font-size: 1.8em;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-weight: 300;
+            font-family: 'Georgia', serif;
+        }
+
+        .slide p {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 900px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(192, 57, 43, 0.2);
+            border-color: #c0392b;
+        }
+
+        .big-number {
+            font-size: 4em;
+            font-weight: 700;
+            color: #c0392b;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            font-family: 'Georgia', serif;
+        }
+
+        .chart-container {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            margin: 30px 0;
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .fear-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%;
+            justify-content: space-around;
+        }
+
+        .fear-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .fear-label {
+            min-width: 200px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .fear-bar {
+            height: 30px;
+            background: linear-gradient(90deg, #333, #c0392b);
+            border-radius: 4px;
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+            animation: fillBar 2s ease-out;
+            box-shadow: 0 2px 8px rgba(192, 57, 43, 0.3);
+        }
+
+        @keyframes fillBar {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .fear-percentage {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .audience-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 30px 0;
+        }
+
+        .demo-chart {
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .circle-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#c0392b 0deg 252deg, #333 252deg 360deg);
+            margin: 20px auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.3);
+        }
+
+        .circle-chart::after {
+            content: "70%";
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .migration-visual {
+            width: 100%;
+            max-width: 900px;
+            height: 300px;
+            position: relative;
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #333;
+            border-radius: 8px;
+            margin: 30px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .migration-path {
+            position: absolute;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, #666, #c0392b, #666);
+            top: 50%;
+            left: 10%;
+            animation: migrationFlow 3s ease-in-out infinite;
+            box-shadow: 0 0 10px rgba(192, 57, 43, 0.5);
+        }
+
+        @keyframes migrationFlow {
+            0% { transform: translateX(-50px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(50px); opacity: 0; }
+        }
+
+        .benefits-table {
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .benefit-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+            align-items: center;
+        }
+
+        .benefit-row:last-child {
+            border-bottom: none;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #c0392b;
+            border-radius: 4px;
+            color: #e0e0e0;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .nav-btn:hover {
+            background: #c0392b;
+            color: #fff;
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.3);
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #333;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 1.1em;
+            font-family: 'Georgia', serif;
+            color: #c0392b;
+        }
+
+        .podcast-visual {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .microphone {
+            width: 100px;
+            height: 150px;
+            background: linear-gradient(45deg, #333, #c0392b);
+            border-radius: 50px 50px 10px 10px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.3);
+        }
+
+        .plus-sign {
+            font-size: 4em;
+            color: #7f8c8d;
+            margin: 0 20px;
+        }
+
+        .renovation-icon {
+            width: 120px;
+            height: 120px;
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #333;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .scales {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin: 30px 0;
+        }
+
+        .scale-side {
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #333;
+            padding: 30px;
+            border-radius: 8px;
+            min-width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .balance-center {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #333, #c0392b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animated {
+            animation: fadeInUp 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">12</span>
+        </div>
+
+        <!-- Слайд 1: Заголовочный -->
+        <div class="slide active">
+            <h1>TRUE CRIME</h1>
+            <h3>как культурный якорь доверия к строителям и производителям ремонта</h3>
+            <div style="margin-top: 50px; font-size: 1.2em; opacity: 0.7; color: #7f8c8d;">
+                Презентация проекта
+            </div>
+        </div>
+
+        <!-- Слайд 2: Крючок -->
+        <div class="slide">
+            <div class="stat-card animated" style="max-width: 800px;">
+                <div class="big-number">12</div>
+                <h3>раз переезжает средний американец за жизнь</h3>
+                <p style="margin-top: 20px; font-size: 1.1em;">Каждый переезд = ремонт</p>
+            </div>
+            <div style="margin-top: 40px; font-size: 1.5em; color: #c0392b; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
+                Но рынок ремонта страдает от недоверия. Что делать?
+            </div>
+        </div>
+
+        <!-- Слайд 3: Проблема -->
+        <div class="slide">
+            <h2>Проблема недоверия</h2>
+            <div class="chart-container">
+                <div class="fear-bars">
+                    <div class="fear-item">
+                        <div class="fear-label">Скрытые расходы</div>
+                        <div class="fear-bar" style="width: 61%;">
+                            <div class="fear-percentage">30.6%</div>
+                        </div>
+                    </div>
+                    <div class="fear-item">
+                        <div class="fear-label">Недоверие к подрядчикам</div>
+                        <div class="fear-bar" style="width: 70%;">
+                            <div class="fear-percentage">~70%</div>
+                        </div>
+                    </div>
+                    <div class="fear-item">
+                        <div class="fear-label">Превышение бюджета</div>
+                        <div class="fear-bar" style="width: 41%;">
+                            <div class="fear-percentage">41%</div>
+                        </div>
+                    </div>
+                    <div class="fear-item">
+                        <div class="fear-label">Жалеют о ремонте</div>
+                        <div class="fear-bar" style="width: 74%;">
+                            <div class="fear-percentage">74%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="color: #c0392b; font-size: 1.3em; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">Рынок не вызывает доверия. Нужно менять восприятие.</p>
+        </div>
+
+        <!-- Слайд 4: Аудитория True Crime -->
+        <div class="slide">
+            <h2>Аудитория True Crime</h2>
+            <div class="audience-demo">
+                <div class="demo-chart">
+                    <h3>Пол</h3>
+                    <div class="circle-chart"></div>
+                    <p>женщины</p>
+                </div>
+                <div class="demo-chart">
+                    <div style="margin-bottom: 20px;">
+                        <h3>Возраст: 25-45 лет</h3>
+                        <h3 style="color: #feca57;">Лояльность: высочайшая</h3>
+                    </div>
+                    <div class="big-number" style="font-size: 2.5em;">75%</div>
+                    <p>самая вовлеченная аудитория</p>
+                </div>
+            </div>
+            <p style="color: #7f8c8d; font-size: 1.4em; margin-top: 30px;">
+                Именно они принимают решения о доме
+            </p>
+        </div>
+
+        <!-- Слайд 5: Эмоциональная связка -->
+        <div class="slide">
+            <h2>Эмоциональная связь</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Слушатели True Crime</h3>
+                    <p>испытывают страх и тревогу</p>
+                    <div style="font-size: 2em; margin: 15px 0;">⬇️</div>
+                    <p>возникает потребность в безопасности</p>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 3em; margin-bottom: 20px;">🏠</div>
+                    <h3>"Безопасный дом"</h3>
+                    <p>попадает в ту же категорию базовых потребностей</p>
+                </div>
+            </div>
+            <p style="color: #7f8c8d; font-size: 1.3em;">
+                Эмоциональный мост: слушаю про преступления → думаю о рисках → мне важнее защита дома
+            </p>
+        </div>
+
+        <!-- Слайд 6: Возможность -->
+        <div class="slide">
+            <h2>Как подкаст поможет региональному бизнесу?</h2>
+            <div class="migration-visual">
+                <div style="position: absolute; top: 20px; left: 20px;">Колледж</div>
+                <div style="position: absolute; top: 20px; right: 20px;">Работа</div>
+                <div style="position: absolute; bottom: 20px; left: 20px;">Семья</div>
+                <div style="position: absolute; bottom: 20px; right: 20px;">Переезд</div>
+                <div class="migration-path"></div>
+            </div>
+            <div class="stat-card" style="max-width: 800px; margin-top: 30px;">
+                <h3>Внутренняя миграция — базовая часть жизни в США</h3>
+                <p style="font-size: 1.4em; color: #c0392b; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
+                    Клиенты сегодня в другом штате, завтра у вас
+                </p>
+            </div>
+        </div>
+
+        <!-- Слайд 7: И только? -->
+        <div class="slide">
+            <h2>Не только миграция</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="big-number">📈</div>
+                    <h3>Самая лояльная аудитория</h3>
+                    <p>Высочайшие показатели вовлеченности и рекомендаций</p>
+                </div>
+                <div class="stat-card">
+                    <div class="big-number">🔄</div>
+                    <h3>Сарафанное радио</h3>
+                    <p>Неравнодушные подписчицы рекомендуют близким</p>
+                </div>
+                <div class="stat-card">
+                    <div class="big-number">💰</div>
+                    <h3>ROI рекламы</h3>
+                    <p>Высокая окупаемость в True Crime сегменте</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 8: Решение -->
+        <div class="slide">
+            <h2>Наше решение</h2>
+            <div class="podcast-visual">
+                <div class="microphone"></div>
+                <div class="plus-sign">+</div>
+                <div class="renovation-icon">🔨</div>
+            </div>
+            <div class="stat-card" style="max-width: 800px; margin-top: 40px;">
+                <h3>True Crime-проект с экспертными вставками</h3>
+                <p style="font-size: 1.3em; margin-top: 20px;">
+                    Мы показываем: в мире много плохих историй, но есть компании, которые делают всё правильно
+                </p>
+            </div>
+        </div>
+
+        <!-- Слайд 9: Выгоды -->
+        <div class="slide">
+            <h2>Выгоды для бизнеса</h2>
+            <div class="benefits-table">
+                <div class="benefit-row">
+                    <div><strong>Долгосрочно</strong></div>
+                    <div>Культурный якорь доверия</div>
+                </div>
+                <div class="benefit-row">
+                    <div><strong>Среднесрочно</strong></div>
+                    <div>Сарафанное радио, миграция клиентов</div>
+                </div>
+                <div class="benefit-row">
+                    <div><strong>Краткосрочно</strong></div>
+                    <div>Локальные вставки и акции</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 10: Почему сейчас -->
+        <div class="slide">
+            <h2>Почему именно сейчас?</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="big-number">📊</div>
+                    <h3>Рост рынка подкастов</h3>
+                    <p>Увеличение аудитории и рекламных бюджетов</p>
+                </div>
+                <div class="stat-card">
+                    <div class="big-number">🎯</div>
+                    <h3>Свободная ниша</h3>
+                    <p>True Crime остается в топе, но "подкаст + ремонт" еще не занята</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 11: Баланс -->
+        <div class="slide">
+            <div class="scales">
+                <div class="scale-side">
+                    <h3 style="color: #ff6b6b;">Страхи и тревоги</h3>
+                    <p>Недоверие к подрядчикам<br>Скрытые расходы<br>Плохое качество</p>
+                </div>
+                <div class="balance-center">⚖️</div>
+                <div class="scale-side">
+                    <h3 style="color: #feca57;">Наши эксперты</h3>
+                    <p>Прозрачность<br>Качество<br>Надежность</p>
+                </div>
+            </div>
+            <p style="color: #7f8c8d; font-size: 1.4em; margin-top: 40px;">
+                Наши клиенты становятся эталоном. Этот образ закрепляется на поколения.
+            </p>
+        </div>
+
+        <!-- Слайд 12: Финальный -->
+        <div class="slide">
+            <div class="stat-card" style="max-width: 900px;">
+                <h2 style="color: #fff; margin-bottom: 30px;">Мы предлагаем не рекламу</h2>
+                <h1 style="font-size: 2.5em;">а стратегическую инвестицию в доверие</h1>
+                <div style="margin-top: 50px; font-size: 1.4em; color: #7f8c8d;">
+                    Вместе мы можем изменить восприятие ремонта в Америке
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="previousSlide()">← Назад</button>
+            <button class="nav-btn" onclick="nextSlide()">Вперед →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            
+            // Добавляем анимацию к элементам
+            const animatedElements = slides[currentSlide].querySelectorAll('.stat-card, .chart-container, .audience-demo');
+            animatedElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.2}s`;
+                element.classList.add('animated');
+            });
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Навигация клавиатурой
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+
+        // Инициализация
+        showSlide(0);
+    </script>
+</body>
+</html>
